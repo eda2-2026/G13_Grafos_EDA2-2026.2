@@ -1,0 +1,62 @@
+{
+  "curso": "Engenharia de Software - Bacharelado (FCTE/UnB Gama)",
+  "fonte": "Projeto Pedagógico do Curso (PPC) de Engenharia de Software, versão de 16/12/2024, Tabela 41 - componentes obrigatórios. https://software.unb.br/images/ESW/PPC_Software_2024_12_16.pdf",
+  "formato_prerequisitos": "Lista de grupos ligados por E. Dentro de cada grupo, os códigos são alternativas ligadas por OU. Ex.: [[\"A\", \"B\"], [\"C\"]] = (A OU B) E C.",
+  "disciplinas": [
+    {"codigo": "FGA0302", "nome": "Engenharia e Ambiente", "periodo": 1, "prerequisitos": []},
+    {"codigo": "FGA0163", "nome": "Introdução à Engenharia", "periodo": 1, "prerequisitos": []},
+    {"codigo": "FGA0168", "nome": "Desenho Industrial Assistido por Computador", "periodo": 1, "prerequisitos": []},
+    {"codigo": "MAT0025", "nome": "Cálculo 1", "periodo": 1, "prerequisitos": []},
+    {"codigo": "CIC0004", "nome": "Algoritmos e Programação de Computadores", "periodo": 1, "prerequisitos": []},
+
+    {"codigo": "FGA0157", "nome": "Probabilidade e Estatística Aplicada à Engenharia", "periodo": 2, "prerequisitos": [["MAT0025"]]},
+    {"codigo": "IFD0171", "nome": "Física 1", "periodo": 2, "prerequisitos": []},
+    {"codigo": "IFD0173", "nome": "Física 1 Experimental", "periodo": 2, "prerequisitos": []},
+    {"codigo": "MAT0031", "nome": "Introdução à Álgebra Linear", "periodo": 2, "prerequisitos": []},
+    {"codigo": "MAT0026", "nome": "Cálculo 2", "periodo": 2, "prerequisitos": [["MAT0025"]]},
+
+    {"codigo": "FGA0133", "nome": "Engenharia Econômica", "periodo": 3, "prerequisitos": []},
+    {"codigo": "FGA0158", "nome": "Orientação a Objetos", "periodo": 3, "prerequisitos": [["CIC0004"]]},
+    {"codigo": "FGA0160", "nome": "Métodos Numéricos para Engenharia", "periodo": 3, "prerequisitos": [["MAT0026"]]},
+    {"codigo": "FGA0164", "nome": "Humanidades e Cidadania", "periodo": 3, "prerequisitos": []},
+    {"codigo": "FGA0071", "nome": "Prática de Eletrônica Digital 1", "periodo": 3, "prerequisitos": [["MAT0031"]]},
+    {"codigo": "FGA0073", "nome": "Teoria de Eletrônica Digital 1", "periodo": 3, "prerequisitos": [["MAT0031"]]},
+    {"codigo": "FGA0085", "nome": "Matemática Discreta 1", "periodo": 3, "prerequisitos": []},
+
+    {"codigo": "FGA0108", "nome": "Matemática Discreta 2", "periodo": 4, "prerequisitos": [["FGA0085", "FGA0159"]]},
+    {"codigo": "FGA0312", "nome": "Métodos de Desenvolvimento de Software", "periodo": 4, "prerequisitos": [["FGA0158"]]},
+    {"codigo": "FGA0142", "nome": "Fundamentos de Arquitetura de Computadores", "periodo": 4, "prerequisitos": [["ENE0277", "FGA0071"], ["FGA0073"]]},
+    {"codigo": "FGA0146", "nome": "Estruturas de Dados 1", "periodo": 4, "prerequisitos": [["CIC0004"]]},
+    {"codigo": "FGA0303", "nome": "Projeto Integrador de Engenharia 1", "periodo": 4, "prerequisitos": []},
+    {"codigo": "FGA0307", "nome": "Gestão da Produção e Qualidade", "periodo": 4, "prerequisitos": [["FGA0133"]]},
+
+    {"codigo": "FGA0003", "nome": "Compiladores 1", "periodo": 5, "prerequisitos": [["FGA0146"]]},
+    {"codigo": "FGA0030", "nome": "Estruturas de Dados 2", "periodo": 5, "prerequisitos": [["FGA0146"]]},
+    {"codigo": "FGA0137", "nome": "Sistemas de Banco de Dados 1", "periodo": 5, "prerequisitos": [["FGA0159", "FGA0108"]]},
+    {"codigo": "FGA0170", "nome": "Fundamentos de Sistemas Operacionais", "periodo": 5, "prerequisitos": [["FGA0182", "FGA0096", "FGA0142"]]},
+    {"codigo": "FGA0313", "nome": "Requisitos de Software", "periodo": 5, "prerequisitos": [["FGA0312"]]},
+    {"codigo": "FGA0173", "nome": "Interação Humano Computador", "periodo": 5, "prerequisitos": [["FGA0312"]]},
+
+    {"codigo": "FGA0060", "nome": "Sistemas de Banco de Dados 2", "periodo": 6, "prerequisitos": [["FGA0137"]]},
+    {"codigo": "FGA0208", "nome": "Arquitetura e Desenho de Software", "periodo": 6, "prerequisitos": [["FGA0313"]]},
+    {"codigo": "FGA0211", "nome": "Fundamentos de Redes de Computadores", "periodo": 6, "prerequisitos": [["FGA0170"]]},
+    {"codigo": "FGA0314", "nome": "Testes de Software", "periodo": 6, "prerequisitos": [["FGA0313"]]},
+    {"codigo": "FGA0315", "nome": "Qualidade de Software 1", "periodo": 6, "prerequisitos": [["FGA0173"], ["FGA0307"]]},
+    {"codigo": "FGA0124", "nome": "Projeto de Algoritmos", "periodo": 6, "prerequisitos": [["FGA0146"]]},
+
+    {"codigo": "FGA0109", "nome": "Fundamentos de Sistemas Embarcados", "periodo": 7, "prerequisitos": [["FGA0170"]]},
+    {"codigo": "FGA0210", "nome": "Paradigmas de Programação", "periodo": 7, "prerequisitos": [["FGA0158"], ["FGA0003"]]},
+    {"codigo": "FGA0244", "nome": "Programação para Sistemas Paralelos e Distribuídos", "periodo": 7, "prerequisitos": [["FGA0211"], ["FGA0030"]]},
+    {"codigo": "FGA0242", "nome": "Técnicas de Programação em Plataformas Emergentes", "periodo": 7, "prerequisitos": [["FGA0208"], ["FGA0314"]]},
+
+    {"codigo": "FGA0288", "nome": "Estágio Supervisionado", "periodo": 8, "prerequisitos": []},
+    {"codigo": "FGA0316", "nome": "Engenharia de Produto de Software", "periodo": 8, "prerequisitos": [["FGA0242", "FGA0171"]]},
+    {"codigo": "FGA0317", "nome": "Gerência de Configuração e Evolução de Software", "periodo": 8, "prerequisitos": [["FGA0314"]]},
+
+    {"codigo": "FGA0287", "nome": "Trabalho de Conclusão de Curso 1", "periodo": 9, "prerequisitos": []},
+    {"codigo": "FGA0304", "nome": "Projeto Integrador de Engenharia 2", "periodo": 9, "prerequisitos": [["FGA0303"]]},
+
+    {"codigo": "FGA0290", "nome": "Trabalho de Conclusão de Curso 2", "periodo": 10, "prerequisitos": [["FGA0287"]]},
+    {"codigo": "FGA0318", "nome": "Atividade de Extensão em Engenharia de Software", "periodo": 10, "prerequisitos": []}
+  ]
+}
