@@ -155,7 +155,6 @@ São 24 testes. Eles conferem:
 
 O workflow `.github/workflows/pages.yml` roda os testes e publica o site no **GitHub Pages** a cada push na branch `main`.
 
-Para ativar, vá em *Settings → Pages → Build and deployment → Source: GitHub Actions*.
 
 ## Estrutura
 
