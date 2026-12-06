@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grafos UnB Gama</title>
+  <meta name="description" content="Grade de horários sem choque e pré-requisitos das matérias da FCTE (UnB Gama) como grafos, com os algoritmos animados passo a passo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 8 24 10M8 8l2 16M24 10 10 24M24 10l2 14' stroke='%2394a3b8' stroke-width='2'/%3E%3Ccircle cx='8' cy='8' r='5' fill='%234f46e5'/%3E%3Ccircle cx='24' cy='10' r='5' fill='%23e5484d'/%3E%3Ccircle cx='10' cy='24' r='5' fill='%2316a34a'/%3E%3Ccircle cx='26' cy='24' r='4' fill='%23f59e0b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M8 8 24 10M8 8l2 16M24 10 10 24M24 10l2 14" stroke="currentColor" stroke-width="2" opacity=".45"/>
+        <circle cx="8" cy="8" r="5" class="logo-a"/><circle cx="24" cy="10" r="5" class="logo-v"/>
+        <circle cx="10" cy="24" r="5" class="logo-g"/><circle cx="26" cy="24" r="4" class="logo-m"/>
+      </svg>
+      <div>
+        <h1>Grafos UnB Gama</h1>
+        <p>Horários e pré-requisitos das matérias da FCTE · 2026.2</p>
+      </div>
+    </div>
+    <div class="topo-acoes">
+      <a class="botao fantasma" href="https://github.com/eda2-2026/G13_Grafos_EDA2-2026.2" target="_blank" rel="noopener">Código</a>
+      <button class="botao icone" id="tema" title="Alternar tema" aria-label="Alternar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+    </div>
+  </header>
+
+  <div class="app" id="app">
+    <aside class="painel">
+      <nav class="abas" role="tablist">
+        <button class="aba ativa" data-aba="conflitos" role="tab">Horários</button>
+        <button class="aba" data-aba="fluxo" role="tab">Pré-requisitos</button>
+        <button class="aba" data-aba="sobre" role="tab">Sobre</button>
+      </nav>
+
+      <!-- ============================== HORÁRIOS -->
+      <section class="conteudo-aba ativa" id="aba-conflitos">
+        <div class="explica">
+          <b>Como ler:</b> cada bolinha é uma matéria de 2026.2. Uma linha entre duas matérias quer dizer que elas <b>não podem ser no mesmo horário</b>, porque têm o mesmo professor ou são do mesmo período de Eng. de Software.
+          Colorir o grafo é montar a grade: <b>cada cor é um horário</b>, e matérias ligadas nunca ficam com a mesma cor.
+        </div>
+
+        <div class="bloco">
+          <div class="rotulo"><span class="numero">1</span> Escolha a busca</div>
+          <div class="segmentado cheio" id="algoritmos">
+            <button data-alg="bfs" class="ativo">BFS</button>
+            <button data-alg="dfs">DFS</button>
+          </div>
+          <p class="dica" id="dica-alg"></p>
+          <div class="rotulo"><span class="numero">2</span> Veja ele colorir</div>
+          <button class="botao primario cheio" id="btn-colorir">▶ Montar a grade passo a passo</button>
+          <label class="marcar"><input type="checkbox" id="so-conflito" checked> esconder matérias sem nenhum conflito</label>
+        </div>
+
+        <div class="bloco">
+          <div class="rotulo">Quantos horários cada busca usou</div>
+          <div id="graficos"></div>
+          <p class="dica" id="leitura"></p>
+        </div>
+
+        <div class="resultados-cab" id="grade-cab" hidden></div>
+        <div id="grade"></div>
+      </section>
+
+      <!-- ============================== PRÉ-REQUISITOS -->
+      <section class="conteudo-aba" id="aba-fluxo">
+        <div class="explica">
+          <b>Como ler:</b> as matérias obrigatórias de Eng. de Software, organizadas por período. Uma seta <b>A → B</b> quer dizer que <b>A é pré-requisito de B</b>. A bolinha verde marca as matérias ofertadas em 2026.2.
+        </div>
+
+        <div class="bloco">
+          <div class="rotulo">Uma matéria</div>
+          <select id="in-disc"></select>
+          <div class="botoes">
+            <button class="botao primario" id="btn-destrava">O que ela libera</button>
+            <button class="botao" id="btn-requisitos">O que preciso antes</button>
+          </div>
+          <p class="dica">As duas usam busca em largura (BFS): uma segue as setas, a outra anda ao contrário.</p>
+        </div>
+
+        <div class="bloco">
+          <div class="rotulo">O curso inteiro</div>
+          <div class="botoes">
+            <button class="botao" id="btn-topologica">Ordem para cursar tudo <small>Kahn</small></button>
+            <button class="botao" id="btn-critico">Caminho mais longo</button>
+            <button class="botao" id="btn-ciclo">Tem ciclo? <small>DFS</small></button>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <div class="rotulo">Simular meu curso</div>
+          <div class="grade">
+            <select id="sim-ate" class="largo">
+              <option value="0">Não cursei nada</option>
+              <option value="1">Concluí até o 1º período</option>
+              <option value="2">Concluí até o 2º período</option>
+              <option value="3">Concluí até o 3º período</option>
+              <option value="4">Concluí até o 4º período</option>
+              <option value="5">Concluí até o 5º período</option>
+              <option value="6">Concluí até o 6º período</option>
+            </select>
+            <label class="largo faixa-rotulo">Máximo de matérias por semestre: <b id="sim-max-val">6</b>
+              <input type="range" id="sim-max" min="2" max="9" value="6">
+            </label>
+            <label class="largo marcar"><input type="checkbox" id="sim-marcar"> marcar/desmarcar cursadas clicando no grafo</label>
+          </div>
+          <div class="botoes">
+            <button class="botao primario" id="btn-planejar">Montar meus semestres</button>
+            <button class="botao fantasma" id="btn-limpar-sim">Limpar</button>
+          </div>
+        </div>
+
+        <div class="resultados-cab" id="fluxo-cab" hidden></div>
+        <div id="fluxo-res"></div>
+      </section>
+
+      <!-- ============================== SOBRE -->
+      <section class="conteudo-aba" id="aba-sobre">
+        <div class="texto">
+          <h3>O que é</h3>
+          <p>Dois grafos montados com dados reais da FCTE (UnB Gama). Toda a lógica está em Python, feita do zero, e roda no navegador pelo Pyodide. O JavaScript só desenha (D3) e anima os passos que o Python registra.</p>
+          <h3>1. Horários — coloração de grafos</h3>
+          <p>As 134 matérias de 2026.2. Duas matérias ficam ligadas se têm o mesmo professor ou se são do mesmo período de Eng. de Software. Dar uma cor para cada uma sem repetir entre vizinhas é montar uma grade sem choque. Achar o mínimo de cores é NP-difícil, então o grafo é percorrido por BFS ou por DFS, cada matéria recebe o primeiro horário livre, e usamos uma clique (matérias todas ligadas entre si) como limite inferior.</p>
+          <h3>2. Pré-requisitos — grafo dirigido acíclico</h3>
+          <p>As 46 matérias obrigatórias de Engenharia de Software (PPC 2024). Usa BFS, ordenação topológica (Kahn), detecção de ciclo com DFS e caminho mais longo em DAG para achar o mínimo de semestres.</p>
+          <table class="tabela">
+            <thead><tr><th>Algoritmo</th><th>Custo</th></tr></thead>
+            <tbody>
+              <tr><td>Coloração por BFS / DFS</td><td>O(V + E)</td></tr>
+              <tr><td>BFS / DFS</td><td>O(V + E)</td></tr>
+              <tr><td>Kahn (topológica)</td><td>O(V + E)</td></tr>
+              <tr><td>Ciclo (DFS 3 cores)</td><td>O(V + E)</td></tr>
+              <tr><td>Caminho crítico (DAG)</td><td>O(V + E)</td></tr>
+            </tbody>
+          </table>
+          <p class="dica">Grupo 13 · Estruturas de Dados e Algoritmos 2 · FCTE/UnB</p>
+        </div>
+      </section>
+    </aside>
+
+    <main class="palco">
+      <div class="barra-palco">
+        <div class="segmentado" id="visoes">
+          <button data-visao="conflitos" class="ativo">Horários</button>
+          <button data-visao="fluxo">Pré-requisitos</button>
+        </div>
+        <div class="segmentado" id="mostrar" title="O que aparece escrito em cada matéria">
+          <button data-mostrar="nome" class="ativo">Nome</button>
+          <button data-mostrar="codigo">Código</button>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="tela" id="tela">
+        <svg id="svg" role="img" aria-label="Visualização do grafo"></svg>
+        <div class="estrutura" id="estrutura" hidden></div>
+        <div class="legenda" id="legenda"></div>
+        <div class="controles-tela">
+          <label class="seguir"><input type="checkbox" id="seguir" checked> câmera acompanha</label>
+          <button class="botao icone" id="zoom-mais" title="Aproximar">+</button>
+          <button class="botao icone" id="zoom-menos" title="Afastar">−</button>
+          <button class="botao icone" id="ajustar" title="Ajustar à tela">⤢</button>
+        </div>
+        <article class="cartao" id="cartao" hidden></article>
+      </div>
+
+      <div class="player" id="player">
+        <button class="botao icone" id="p-tocar" title="Tocar / pausar" disabled>▶</button>
+        <button class="botao icone" id="p-proximo" title="Próximo passo" disabled>⏵</button>
+        <button class="botao icone" id="p-fim" title="Pular para o fim" disabled>⏭</button>
+        <div class="passo">
+          <div class="passo-texto" id="p-texto">Escolha uma ação no painel à esquerda para ver o algoritmo funcionando.</div>
+          <div class="progresso"><div id="p-barra"></div></div>
+        </div>
+        <span class="contador" id="p-contador"></span>
+        <label class="velocidade" title="Velocidade">🐢<input type="range" id="p-vel" min="0.25" max="6" step="0.25" value="1.5">🐇</label>
+      </div>
+    </main>
+  </div>
+
+  <div class="carregando" id="carregando">
+    <div class="spinner"></div>
+    <p id="carregando-texto">Carregando Python no navegador (Pyodide)…</p>
+    <small>Na primeira vez pode levar alguns segundos.</small>
+  </div>
+
+  <div class="aviso" id="aviso" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
